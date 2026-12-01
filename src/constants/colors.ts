@@ -9,6 +9,7 @@ export const Colors = {
   text: "#172941",
   textSecondary: "#677389",
   textOnDark: "#FFFFFF",
+  navBarSelected: "#64738B",
 
   // Brand / actions
   primary: "#3D81E1",

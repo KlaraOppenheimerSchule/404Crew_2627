@@ -1,4 +1,5 @@
 import { Colors } from "@/constants/colors";
+import { BlurView } from "expo-blur";
 import { NativeTabs } from "expo-router/native-tabs";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -6,13 +7,28 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function RootLayout() {
   return (
     <View style={{ flex: 1 }}>
-      <SafeAreaView edges={["top"]}>
-        <View style={{ height: 30, backgroundColor: Colors.background }}>
-          <Text>My App</Text>
-        </View>
-      </SafeAreaView>
+      <BlurView
+        style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 1 }}
+        intensity={50}
+        tint="light"
+      >
+        <SafeAreaView edges={["top"]}>
+          <View
+            style={{
+              height: 30,
+              flexDirection: "row",
+              paddingLeft: 10,
+            }}
+          >
+            <Text style={{ color: Colors.text, fontSize: 20 }}>STAU</Text>
+            <Text style={{ color: Colors.primary, fontSize: 20 }}>TRACKER</Text>
+          </View>
+        </SafeAreaView>
+      </BlurView>
 
-      <NativeTabs iconColor={{ default: "gray", selected: "blue" }}>
+      <NativeTabs
+        iconColor={{ default: Colors.navBarSelected, selected: Colors.primary }}
+      >
         <NativeTabs.Trigger name="(routes)/index">
           <NativeTabs.Trigger.Icon
             src={require("@/assets/icons/routes/routes.png")}
