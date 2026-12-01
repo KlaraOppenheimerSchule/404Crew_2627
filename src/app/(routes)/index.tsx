@@ -1,8 +1,9 @@
-import { Image, ScrollView, Text, View } from "react-native";
+import HeaderScrollView from "@/components/header-scroll-view";
+import { Image, Text, View } from "react-native";
 
 const YourApp = () => {
   return (
-    <ScrollView>
+    <HeaderScrollView style={{ borderWidth: 1, borderColor: "red" }}>
       <View
         style={{
           flex: 1,
@@ -18,7 +19,7 @@ const YourApp = () => {
           style={{ width: 200, height: 200 }}
         />
       </View>
-    </ScrollView>
+    </HeaderScrollView>
   );
 };
 

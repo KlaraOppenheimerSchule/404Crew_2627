@@ -1,4 +1,5 @@
 import { Colors } from "@/constants/colors";
+import { Variables } from "@/constants/variables";
 import { BlurView } from "expo-blur";
 import { NativeTabs } from "expo-router/native-tabs";
 import { Text, View } from "react-native";
@@ -15,14 +16,33 @@ export default function RootLayout() {
         <SafeAreaView edges={["top"]}>
           <View
             style={{
-              height: 30,
+              height: Variables.headerHeight,
               flexDirection: "row",
-              paddingLeft: 10,
+              paddingLeft: Variables.defaultSpacing,
             }}
-          >
-            <Text style={{ color: Colors.text, fontSize: 20 }}>STAU</Text>
-            <Text style={{ color: Colors.primary, fontSize: 20 }}>TRACKER</Text>
+          > 
+            <Text
+              style={{ color: Colors.text, fontSize: Variables.headerFontSize }}
+            >
+              STAU
+            </Text>
+            <Text
+              style={{
+                color: Colors.primary,
+                fontSize: Variables.headerFontSize,
+              }}
+            >
+              TRACKER
+            </Text>
           </View>
+          <View
+            style={{
+              height: 1,
+              backgroundColor: Colors.border,
+              marginLeft: 10,
+              marginRight: 10,
+            }}
+          />
         </SafeAreaView>
       </BlurView>
 
