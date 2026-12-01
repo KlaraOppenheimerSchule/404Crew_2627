@@ -9,7 +9,7 @@ const YourApp = () => {
         alignItems: "center",
       }}
     >
-      <Text>Try penis me! 🎉</Text>
+      <Text>Try scrolling me! 🎉</Text>
     </View>
   );
 };
