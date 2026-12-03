@@ -1,12 +1,13 @@
 import { Colors } from "@/constants/colors";
 import { Variables } from "@/constants/variables";
 import { routeProperties } from "@/types/routeProperties";
+import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { Image, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 
 function ListItem({ properties }: { properties: routeProperties }) {
   return (
-    <View>
+    <Pressable onPress={() => router.push("/index_click")}>
       <View
         id="rectangle"
         style={{
@@ -133,7 +134,7 @@ function ListItem({ properties }: { properties: routeProperties }) {
           />
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
