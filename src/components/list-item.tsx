@@ -1,35 +1,29 @@
 import { Colors } from "@/constants/colors";
 import { Variables } from "@/constants/variables";
+import { routeProperties } from "@/types/routeProperties";
+import { SymbolView } from "expo-symbols";
 import { Image, Text, View } from "react-native";
 
-type ListItemProps = {
-  title: string;
-  trafficLightColour: string;
-  avgSpeed?: string;
-};
-
-function ListItem({ title, trafficLightColour }: ListItemProps) {
+function ListItem({ properties }: { properties: routeProperties }) {
   return (
     <View>
       <View
         id="rectangle"
         style={{
           borderRadius: 9,
-          borderWidth: 1.5,
+          borderWidth: 1,
           borderColor:
-            trafficLightColour === Colors.statusBad
+            properties.trafficLightColour === Colors.statusBad
               ? Colors.alertBorder
               : Colors.border,
           backgroundColor: Colors.pureWhite,
-          height:
-            trafficLightColour === Colors.statusBad
-              ? Variables.listItemRectangleSize + 20
-              : Variables.listItemRectangleSize,
+          height: Variables.listItemRectangleSize,
           overflow: "hidden",
           flexDirection: "row",
           alignItems: "center",
         }}
       >
+        {/*
         <View
           style={{
             width: 15,
@@ -38,6 +32,7 @@ function ListItem({ title, trafficLightColour }: ListItemProps) {
             backgroundColor: trafficLightColour,
           }}
         />
+        */}
         <View
           style={{
             marginLeft: 10,
@@ -80,30 +75,62 @@ function ListItem({ title, trafficLightColour }: ListItemProps) {
               justifyContent: "space-between",
             }}
           >
-            <Text>{title}</Text>
-            <Text>time to arrive</Text>
+            <Text
+              style={{
+                color: Colors.text,
+                fontSize: Variables.subHeaderFontSize,
+              }}
+            >
+              {properties.title}
+            </Text>
+            <Text style={{ color: Colors.text, fontSize: Variables.textSize }}>
+              {properties.timeToArrive}
+            </Text>
           </View>
+          <View style={{ paddingVertical: Variables.listItemViewSpacing }} />
           <View
             style={{
               flexDirection: "row",
               justifyContent: "space-between",
             }}
           >
-            <Text>Weg -- Ziel</Text>
+            <Text
+              style={{ color: Colors.subText, fontSize: Variables.textSize }}
+            >
+              {properties.startingPoint} -- {properties.endPoint}
+            </Text>
             <View
               style={{
                 borderRadius: 2,
                 backgroundColor:
-                  trafficLightColour + Variables.transparentModifier,
+                  properties.trafficLightColour + Variables.transparentModifier,
                 paddingVertical: Variables.statusMessageVerticalPadding,
                 paddingHorizontal: Variables.statusMessageHorizontalPadding,
                 marginVertical: -Variables.statusMessageVerticalPadding,
                 marginHorizontal: -Variables.statusMessageHorizontalPadding,
               }}
             >
-              <Text style={{ color: trafficLightColour }}>Verkehrsstatus</Text>
+              <Text style={{ color: properties.trafficLightColour }}>
+                {properties.trafficStatus}
+              </Text>
             </View>
           </View>
+        </View>
+        <View
+          style={{
+            width: 10,
+            height: 35,
+            borderColor: "red",
+            marginRight: 10,
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <SymbolView
+            name={{ ios: "chevron.right", android: "chevron_right" }}
+            size={12}
+            tintColor={Colors.subText}
+          />
         </View>
       </View>
     </View>

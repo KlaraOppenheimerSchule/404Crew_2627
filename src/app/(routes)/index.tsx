@@ -3,6 +3,7 @@ import ListItem from "@/components/list-item";
 import RouteList from "@/components/route-list";
 import { Colors } from "@/constants/colors";
 import { Variables } from "@/constants/variables";
+import { routePropertyTypes } from "@/types/routeProperties";
 import { Text, View } from "react-native";
 
 const YourApp = () => {
@@ -30,15 +31,9 @@ const YourApp = () => {
         </Text>
         <View style={{ paddingTop: Variables.subtitleSpacing }} />
         <RouteList>
-          <ListItem title="Schule" trafficLightColour={Colors.statusBad} />
-          <ListItem
-            title="teslistitem2"
-            trafficLightColour={Colors.statusWarning}
-          />
-          <ListItem
-            title="teslistitem3"
-            trafficLightColour={Colors.statusGood}
-          />
+          <ListItem properties={routePropertyTypes[0]} />
+          <ListItem properties={routePropertyTypes[1]} />
+          <ListItem properties={routePropertyTypes[2]} />
         </RouteList>
       </View>
     </HeaderScrollView>
