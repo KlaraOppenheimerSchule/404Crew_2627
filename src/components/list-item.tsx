@@ -7,7 +7,14 @@ import { Image, Pressable, Text, View } from "react-native";
 
 function ListItem({ properties }: { properties: routeProperties }) {
   return (
-    <Pressable onPress={() => router.push("/index_click")}>
+    <Pressable
+      onPress={() =>
+        router.push({
+          pathname: "/index_click",
+          params: { title: properties.title },
+        })
+      }
+    >
       <View
         id="rectangle"
         style={{
