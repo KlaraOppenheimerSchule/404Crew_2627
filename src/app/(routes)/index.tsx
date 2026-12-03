@@ -1,23 +1,40 @@
 import HeaderScrollView from "@/components/header-scroll-view";
-import { Image, Text, View } from "react-native";
+import ListItem from "@/components/list-item";
+import RouteList from "@/components/route-list";
+import { Colors } from "@/constants/colors";
+import { Variables } from "@/constants/variables";
+import { routePropertyTypes } from "@/types/routeProperties";
+import { Text, View } from "react-native";
 
 const YourApp = () => {
   return (
-    <HeaderScrollView style={{ borderWidth: 1, borderColor: "red" }}>
+    <HeaderScrollView
+      style={{
+        marginLeft: Variables.viewMargins,
+        marginRight: Variables.viewMargins,
+      }}
+    >
       <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-        }}
+        style={
+          {
+            /*
+          borderWidth: 1,
+          borderColor: "red",
+          */
+          }
+        }
       >
-        <Text>Try editing me! 🎉</Text>
-        <Image
-          source={{
-            uri: "https://reactnative.dev/docs/assets/p_cat2.png",
-          }}
-          style={{ width: 200, height: 200 }}
-        />
+        <Text
+          style={{ fontSize: Variables.headerFontSize, color: Colors.text }}
+        >
+          Meine Strecken
+        </Text>
+        <View style={{ paddingTop: Variables.subtitleSpacing }} />
+        <RouteList>
+          <ListItem properties={routePropertyTypes[0]} />
+          <ListItem properties={routePropertyTypes[1]} />
+          <ListItem properties={routePropertyTypes[2]} />
+        </RouteList>
       </View>
     </HeaderScrollView>
   );
