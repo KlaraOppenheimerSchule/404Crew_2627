@@ -5,7 +5,7 @@ export const Colors = {
   alertBorder: "#CA3A31",
 
   // Text
-  text: "#172941",
+  text: "#010409",
   subText: "#677389",
   textOnDark: "#FFFFFF",
 
@@ -15,7 +15,7 @@ export const Colors = {
   pureWhite: "#ffffff",
 
   // Traffic status
-  statusBad: "#CA3A31",
+  statusBad: "#bc0101",
   statusWarning: "#E9A23B",
   statusGood: "#4CA154",
   // Alerts
