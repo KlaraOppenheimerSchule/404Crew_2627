@@ -12,10 +12,9 @@ function ListItem({ properties }: { properties: routeProperties }) {
         style={{
           borderRadius: 9,
           borderWidth: 1,
-          borderColor:
-            properties.trafficLightColour === Colors.statusBad
-              ? Colors.alertBorder
-              : Colors.border,
+          borderColor: Colors.border,
+          borderLeftWidth: 6,
+          borderLeftColor: properties.trafficLightColour,
           backgroundColor: Colors.pureWhite,
           height: Variables.listItemRectangleSize,
           overflow: "hidden",
@@ -23,16 +22,6 @@ function ListItem({ properties }: { properties: routeProperties }) {
           alignItems: "center",
         }}
       >
-        {/*
-        <View
-          style={{
-            width: 15,
-            height: 200,
-            marginLeft: -10,
-            backgroundColor: trafficLightColour,
-          }}
-        />
-        */}
         <View
           style={{
             marginLeft: 10,
