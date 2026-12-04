@@ -25,6 +25,16 @@ const YourApp = () => {
           <ListItem properties={routePropertyTypes[0]} />
           <ListItem properties={routePropertyTypes[1]} />
           <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
+          <ListItem properties={routePropertyTypes[2]} />
         </RouteList>
       </View>
     </HeaderScrollView>

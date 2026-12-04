@@ -18,6 +18,7 @@ function HeaderScrollView({ children, ...rest }: ScrollViewProps) {
           Variables.headerDistance +
           (Platform.OS === "android" ? insets.top : 0),
         paddingHorizontal: Variables.viewMargins,
+        paddingBottom: Variables.headerDistance,
       }}
       contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: Colors.background }}
