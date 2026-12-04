@@ -8,6 +8,10 @@ function HeaderScrollView({ children, ...rest }: ScrollViewProps) {
   return (
     <ScrollView
       {...rest}
+      overScrollMode="always"
+      bounces={true}
+      decelerationRate={0.998}
+      showsVerticalScrollIndicator={false}
       contentContainerStyle={{
         paddingTop:
           Variables.headerHeight +
