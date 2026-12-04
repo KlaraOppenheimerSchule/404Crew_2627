@@ -7,6 +7,7 @@ export const Variables = {
   listItemViewSpacing: 3.5,
 
   // Font sizes
+  titleSize: 40,
   headerFontSize: 20,
   subHeaderFontSize: 15.5,
   textSize: 12,

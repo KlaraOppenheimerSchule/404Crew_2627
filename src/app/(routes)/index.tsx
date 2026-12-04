@@ -14,16 +14,7 @@ const YourApp = () => {
         marginRight: Variables.viewMargins,
       }}
     >
-      <View
-        style={
-          {
-            /*
-          borderWidth: 1,
-          borderColor: "red",
-          */
-          }
-        }
-      >
+      <View>
         <Text
           style={{ fontSize: Variables.headerFontSize, color: Colors.text }}
         >

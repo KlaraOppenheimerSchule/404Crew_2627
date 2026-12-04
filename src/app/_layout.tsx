@@ -49,14 +49,14 @@ export default function RootLayout() {
       <NativeTabs
         iconColor={{ default: Colors.primary, selected: Colors.primary }}
       >
-        <NativeTabs.Trigger name="(routes)" disableAutomaticContentInsets>
+        <NativeTabs.Trigger name="(routes)">
           <NativeTabs.Trigger.Icon
             src={require("@/assets/icons/routes/routes.png")}
             renderingMode="template"
           />
           <NativeTabs.Trigger.Label>Routes</NativeTabs.Trigger.Label>
         </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="index2" disableAutomaticContentInsets>
+        <NativeTabs.Trigger name="index2">
           <NativeTabs.Trigger.Icon
             src={require("@/assets/icons/settings/settings.png")}
             renderingMode="template"

@@ -1,6 +1,6 @@
 import { Colors } from "@/constants/colors";
 import { Variables } from "@/constants/variables";
-import { ScrollView, ScrollViewProps, View } from "react-native";
+import { Platform, ScrollView, ScrollViewProps, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 function HeaderScrollView({ children, ...rest }: ScrollViewProps) {
@@ -10,10 +10,12 @@ function HeaderScrollView({ children, ...rest }: ScrollViewProps) {
       {...rest}
       contentContainerStyle={{
         paddingTop:
-          Variables.headerHeight + Variables.headerDistance + insets.top,
+          Variables.headerHeight +
+          Variables.headerDistance +
+          (Platform.OS === "android" ? insets.top : 0),
         paddingHorizontal: Variables.viewMargins,
       }}
-      contentInsetAdjustmentBehavior="never"
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: Colors.background }}
     >
       <View>{children}</View>

@@ -1,3 +1,5 @@
+import HeaderScrollView from "@/components/header-scroll-view";
+import { Variables } from "@/constants/variables";
 import { routePropertyTypes } from "@/types/routeProperties";
 import { useLocalSearchParams } from "expo-router";
 import { Text, View } from "react-native";
@@ -7,22 +9,27 @@ const YourApp = () => {
   const routeProperties = routePropertyTypes.find((r) => r.title === title);
   if (!routeProperties) return <Text>Route not found</Text>;
   return (
-    <View
+    <HeaderScrollView
       style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
+        marginLeft: Variables.viewMargins,
+        marginRight: Variables.viewMargins,
       }}
     >
-      <Text>Title: {routeProperties.title || "loading..."}</Text>
-      <Text style={{ color: routeProperties.trafficLightColour }}>
-        Title: {routeProperties.trafficLightColour}
-      </Text>
-      <Text>Time to arrive: {routeProperties.timeToArrive}</Text>
-      <Text>Starting point: {routeProperties.startingPoint}</Text>
-      <Text>End point: {routeProperties.endPoint}</Text>
-      <Text>trafficStatus: {routeProperties.trafficStatus}</Text>
-    </View>
+      <View
+        style={{
+          alignItems: "center",
+        }}
+      >
+        <Text>Title: {routeProperties.title}</Text>
+        <Text style={{ color: routeProperties.trafficLightColour }}>
+          Title: {routeProperties.trafficLightColour}
+        </Text>
+        <Text>Time to arrive: {routeProperties.timeToArrive}</Text>
+        <Text>Starting point: {routeProperties.startingPoint}</Text>
+        <Text>End point: {routeProperties.endPoint}</Text>
+        <Text>trafficStatus: {routeProperties.trafficStatus}</Text>
+      </View>
+    </HeaderScrollView>
   );
 };
 

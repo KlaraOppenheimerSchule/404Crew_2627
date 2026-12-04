@@ -1,8 +1,9 @@
-import { Text, View } from "react-native";
+import HeaderScrollView from "@/components/header-scroll-view";
+import { Text } from "react-native";
 
 const YourApp = () => {
   return (
-    <View
+    <HeaderScrollView
       style={{
         flex: 1,
         justifyContent: "center",
@@ -10,7 +11,7 @@ const YourApp = () => {
       }}
     >
       <Text>Try scrolling me! 🎉</Text>
-    </View>
+    </HeaderScrollView>
   );
 };
 
