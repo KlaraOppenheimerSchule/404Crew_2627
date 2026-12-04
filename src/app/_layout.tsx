@@ -2,10 +2,12 @@ import { Colors } from "@/constants/colors";
 import { Variables } from "@/constants/variables";
 import { BlurTargetView, BlurView } from "expo-blur";
 import { NativeTabs } from "expo-router/native-tabs";
+import { useRef, type ComponentRef } from "react";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RootLayout() {
+  const blurTargetRef = useRef<ComponentRef<typeof View>>(null);
   return (
     <View style={{ flex: 1 }}>
       <BlurView
@@ -13,6 +15,7 @@ export default function RootLayout() {
         intensity={50}
         tint="light"
         blurMethod="dimezisBlurViewSdk31Plus"
+        blurTarget={blurTargetRef}
       >
         <SafeAreaView edges={["top"]}>
           <View
@@ -49,7 +52,7 @@ export default function RootLayout() {
           />
         </SafeAreaView>
       </BlurView>
-      <BlurTargetView style={{ flex: 1 }}>
+      <BlurTargetView ref={blurTargetRef} style={{ flex: 1 }}>
         <NativeTabs
           iconColor={{ default: Colors.primary, selected: Colors.primary }}
         >
