@@ -32,4 +32,5 @@ export const Variables = {
 
   // Button Properties
   buttonHeight: 50,
+  backButtonHitbox: 30,
 };

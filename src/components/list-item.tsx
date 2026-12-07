@@ -14,6 +14,9 @@ function ListItem({ properties }: { properties: routeProperties }) {
           params: { title: properties.title },
         })
       }
+      style={({ pressed }) => ({
+        opacity: pressed ? 0.5 : 1,
+      })}
     >
       <View
         id="rectangle"
