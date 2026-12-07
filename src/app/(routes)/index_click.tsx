@@ -11,73 +11,76 @@ const YourApp = () => {
   const routeProperties = routePropertyTypes.find((r) => r.title === title);
   if (!routeProperties) return <Text>Route not found</Text>;
   return (
-    <HeaderScrollView
-      style={{
-        marginLeft: Variables.viewMargins,
-        marginRight: Variables.viewMargins,
-      }}
-    >
-      <View
-        style={{
-          borderWidth: 4,
-          borderColor: "yellow",
-          minHeight: Variables.backButtonHitbox,
-          justifyContent: "center",
-        }}
-      >
-        <Pressable
-          hitSlop={Variables.backButtonHitbox}
-          onPress={() => router.back()}
-          style={({ pressed }) => ({
-            alignSelf: "flex-start",
-            opacity: pressed ? 0.5 : 1,
-          })}
+    <HeaderScrollView>
+      <View style={{ gap: 10 }}>
+        <View
+          style={{
+            borderWidth: 4,
+            borderColor: "yellow",
+            minHeight: Variables.backButtonHitbox,
+            justifyContent: "center",
+          }}
         >
-          <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <SymbolView
-              name={{ ios: "chevron.left", android: "chevron_left" }}
-              size={12}
-              tintColor={Colors.primary}
-            />
-            <Text style={{ color: Colors.primary }}>Zurück</Text>
-          </View>
-        </Pressable>
-      </View>
-      <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
-        <View style={{ borderWidth: 4, borderColor: "green" }}>
-          <Text
-            style={{ color: Colors.text, fontSize: Variables.headerFontSize }}
+          <Pressable
+            hitSlop={Variables.backButtonHitbox}
+            onPress={() => router.back()}
+            style={({ pressed }) => ({
+              alignSelf: "flex-start",
+              opacity: pressed ? 0.5 : 1,
+            })}
           >
-            {routeProperties.title}
-          </Text>
-          <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
-            <Text>{routeProperties.startingPoint}</Text>
-            <Text> - </Text>
-            <Text>{routeProperties.endPoint}</Text>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <SymbolView
+                name={{ ios: "chevron.left", android: "chevron_left" }}
+                size={12}
+                tintColor={Colors.primary}
+              />
+              <Text style={{ color: Colors.primary }}>Zurück</Text>
+            </View>
+          </Pressable>
+        </View>
+        <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
+          <View style={{ borderWidth: 4, borderColor: "green" }}>
+            <Text
+              style={{ color: Colors.text, fontSize: Variables.headerFontSize }}
+            >
+              {routeProperties.title}
+            </Text>
+            <View
+              style={{ flex: 1, flexDirection: "row", alignItems: "center" }}
+            >
+              <Text style={{ color: Colors.subText }}>
+                {routeProperties.startingPoint}
+              </Text>
+              <Text style={{ color: Colors.subText }}> - </Text>
+              <Text style={{ color: Colors.subText }}>
+                {routeProperties.endPoint}
+              </Text>
+            </View>
+          </View>
+          <View
+            style={{
+              borderWidth: 4,
+              borderColor: "green",
+              flex: 1,
+              flexDirection: "row",
+            }}
+          >
+            <Text>Sandro hier weiter machen</Text>
           </View>
         </View>
         <View
           style={{
-            borderWidth: 4,
-            borderColor: "green",
-            flex: 1,
-            flexDirection: "row",
+            alignItems: "center",
           }}
         >
-          <Text>Sandro hier weiter machen</Text>
-        </View>
-      </View>
-      <View
-        style={{
-          alignItems: "center",
-        }}
-      >
-        <Text style={{ color: routeProperties.trafficLightColour }}>
-          Title: {routeProperties.trafficLightColour}
-        </Text>
-        <Text>Time to arrive: {routeProperties.timeToArrive}</Text>
+          <Text style={{ color: routeProperties.trafficLightColour }}>
+            Title: {routeProperties.trafficLightColour}
+          </Text>
+          <Text>Time to arrive: {routeProperties.timeToArrive}</Text>
 
-        <Text>trafficStatus: {routeProperties.trafficStatus}</Text>
+          <Text>trafficStatus: {routeProperties.trafficStatus}</Text>
+        </View>
       </View>
     </HeaderScrollView>
   );
