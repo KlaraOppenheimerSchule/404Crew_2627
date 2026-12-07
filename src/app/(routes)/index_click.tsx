@@ -2,9 +2,9 @@ import HeaderScrollView from "@/components/header-scroll-view";
 import { Colors } from "@/constants/colors";
 import { Variables } from "@/constants/variables";
 import { routePropertyTypes } from "@/types/routeProperties";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 const YourApp = () => {
   const { title } = useLocalSearchParams<{ title: string }>();
@@ -21,17 +21,27 @@ const YourApp = () => {
         style={{
           borderWidth: 4,
           borderColor: "yellow",
-          flex: 1,
-          flexDirection: "row",
-          alignItems: "center",
+          minHeight: Variables.backButtonHitbox,
+          justifyContent: "center",
         }}
       >
-        <SymbolView
-          name={{ ios: "chevron.left", android: "chevron_left" }}
-          size={12}
-          tintColor={Colors.primary}
-        />
-        <Text style={{ color: Colors.primary }}>Zurück</Text>
+        <Pressable
+          hitSlop={Variables.backButtonHitbox}
+          onPress={() => router.back()}
+          style={({ pressed }) => ({
+            alignSelf: "flex-start",
+            opacity: pressed ? 0.5 : 1,
+          })}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <SymbolView
+              name={{ ios: "chevron.left", android: "chevron_left" }}
+              size={12}
+              tintColor={Colors.primary}
+            />
+            <Text style={{ color: Colors.primary }}>Zurück</Text>
+          </View>
+        </Pressable>
       </View>
       <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
         <View style={{ borderWidth: 4, borderColor: "green" }}>
