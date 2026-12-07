@@ -29,4 +29,7 @@ export const Variables = {
 
   // Colors
   transparentModifier: 20,
+
+  // Button Properties
+  buttonHeight: 50,
 };

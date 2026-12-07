@@ -1,7 +1,9 @@
 import HeaderScrollView from "@/components/header-scroll-view";
+import { Colors } from "@/constants/colors";
 import { Variables } from "@/constants/variables";
 import { routePropertyTypes } from "@/types/routeProperties";
 import { useLocalSearchParams } from "expo-router";
+import { SymbolView } from "expo-symbols";
 import { Text, View } from "react-native";
 
 const YourApp = () => {
@@ -17,16 +19,54 @@ const YourApp = () => {
     >
       <View
         style={{
+          borderWidth: 4,
+          borderColor: "yellow",
+          flex: 1,
+          flexDirection: "row",
           alignItems: "center",
         }}
       >
-        <Text>Title: {routeProperties.title}</Text>
+        <SymbolView
+          name={{ ios: "chevron.left", android: "chevron_left" }}
+          size={12}
+          tintColor={Colors.primary}
+        />
+        <Text style={{ color: Colors.primary }}>Zurück</Text>
+      </View>
+      <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
+        <View style={{ borderWidth: 4, borderColor: "green" }}>
+          <Text
+            style={{ color: Colors.text, fontSize: Variables.headerFontSize }}
+          >
+            {routeProperties.title}
+          </Text>
+          <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
+            <Text>{routeProperties.startingPoint}</Text>
+            <Text> - </Text>
+            <Text>{routeProperties.endPoint}</Text>
+          </View>
+        </View>
+        <View
+          style={{
+            borderWidth: 4,
+            borderColor: "green",
+            flex: 1,
+            flexDirection: "row",
+          }}
+        >
+          <Text>Sandro hier weiter machen</Text>
+        </View>
+      </View>
+      <View
+        style={{
+          alignItems: "center",
+        }}
+      >
         <Text style={{ color: routeProperties.trafficLightColour }}>
           Title: {routeProperties.trafficLightColour}
         </Text>
         <Text>Time to arrive: {routeProperties.timeToArrive}</Text>
-        <Text>Starting point: {routeProperties.startingPoint}</Text>
-        <Text>End point: {routeProperties.endPoint}</Text>
+
         <Text>trafficStatus: {routeProperties.trafficStatus}</Text>
       </View>
     </HeaderScrollView>

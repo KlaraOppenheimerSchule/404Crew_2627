@@ -16,8 +16,8 @@ export const routePropertyTypes: routeProperties[] = [
     title: "Arbeit",
     trafficLightColour: Colors.statusBad,
     timeToArrive: "50 min",
-    startingPoint: "Start",
-    endPoint: "Ende",
+    startingPoint: "Kitzingen",
+    endPoint: "Würzburg",
     trafficStatus: "Verkehr",
   },
   {
