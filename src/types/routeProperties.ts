@@ -7,9 +7,13 @@ export type routeProperties = {
   startingPoint: string;
   endPoint: string;
   trafficStatus: string;
+  statusMessage: string;
   trafficLatency: string;
   avgTrafficSpeed: string;
-  statusMessage: string;
+  trafficInformation: string;
+  detailedTrafficInformation: string;
+  lastUpdate?: string;
+  isRouteTurned: boolean;
 };
 
 //Just for Testing because no backend exist
@@ -24,6 +28,10 @@ export const routePropertyTypes: routeProperties[] = [
     trafficLatency: "+15 min",
     avgTrafficSpeed: "10",
     statusMessage: "Langsamer als Üblich",
+    trafficInformation: "Stau auf der B8 Richtung Würzburg",
+    detailedTrafficInformation: "Unfall zwischen Kitzingen und Biebelried, rechter Fahrstreifen gesperrt.",
+    lastUpdate: "vor 2 min",
+    isRouteTurned: false,
   },
   {
     title: "Schule",
@@ -35,6 +43,10 @@ export const routePropertyTypes: routeProperties[] = [
     trafficLatency: "+5 min",
     avgTrafficSpeed: "40",
     statusMessage: "Etwas langsamer als üblich",
+    trafficInformation: "Stockender Verkehr am Ortseingang",
+    detailedTrafficInformation: "Erhöhtes Verkehrsaufkommen durch Berufsverkehr.",
+    lastUpdate: "vor 5 min",
+    isRouteTurned: false,
   },
   {
     title: "Training",
@@ -46,5 +58,9 @@ export const routePropertyTypes: routeProperties[] = [
     trafficLatency: "0 min",
     avgTrafficSpeed: "50",
     statusMessage: "Üblicher Verkehr",
+    trafficInformation: "Keine Störungen",
+    detailedTrafficInformation: "Auf der gesamten Strecke fließt der Verkehr normal.",
+    lastUpdate: "vor 1 min",
+    isRouteTurned: false,
   },
 ];

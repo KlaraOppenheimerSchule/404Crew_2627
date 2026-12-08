@@ -14,32 +14,32 @@ const YourApp = () => {
   if (!routeProperties) return <Text>Route not found</Text>;
   return (
     <HeaderScrollView>
-      <View style={{ gap: Variables.viewGapIndexClick }}>
-        <View
-          id="backButton"
-          style={{
-            minHeight: Variables.backButtonHitbox,
-            justifyContent: "center",
-          }}
+      <View
+        id="backButton"
+        style={{
+          marginBottom: Variables.backButtonHitbox,
+          justifyContent: "center",
+        }}
+      >
+        <Pressable
+          hitSlop={Variables.backButtonHitbox}
+          onPress={() => router.back()}
+          style={({ pressed }) => ({
+            alignSelf: "flex-start",
+            opacity: pressed ? 0.5 : 1,
+          })}
         >
-          <Pressable
-            hitSlop={Variables.backButtonHitbox}
-            onPress={() => router.back()}
-            style={({ pressed }) => ({
-              alignSelf: "flex-start",
-              opacity: pressed ? 0.5 : 1,
-            })}
-          >
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
-              <SymbolView
-                name={{ ios: "chevron.left", android: "chevron_left" }}
-                size={12}
-                tintColor={Colors.primary}
-              />
-              <Text style={{ color: Colors.primary }}>{Strings.zurück}</Text>
-            </View>
-          </Pressable>
-        </View>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <SymbolView
+              name={{ ios: "chevron.left", android: "chevron_left" }}
+              size={12}
+              tintColor={Colors.primary}
+            />
+            <Text style={{ color: Colors.primary }}>{Strings.zurück}</Text>
+          </View>
+        </Pressable>
+      </View>
+      <View style={{ gap: Variables.viewGapIndexClick }}>
         <View
           id="routeInformation"
           style={{
@@ -50,7 +50,11 @@ const YourApp = () => {
         >
           <View>
             <Text
-              style={{ color: Colors.text, fontSize: Variables.headerFontSize }}
+              style={{
+                color: Colors.text,
+                fontSize: Variables.headerFontSize,
+                fontWeight: Variables.subtleBold,
+              }}
             >
               {routeProperties.title}
             </Text>
@@ -225,10 +229,13 @@ const YourApp = () => {
             flex: 1,
             flexDirection: "row",
             height: Variables.trafficStatusDetailsHeight,
-            gap: Variables.viewGapIndexClick,
+            gap: Variables.statusDetailGaps,
           }}
         >
-          <StatusDetailElement elementType="Fahrtzeit" status="50" />
+          <StatusDetailElement
+            elementType="Fahrtzeit"
+            status={routeProperties.timeToArrive}
+          />
           <StatusDetailElement
             elementType="Verzögerung"
             status={routeProperties.trafficLatency}
@@ -238,13 +245,60 @@ const YourApp = () => {
             status={routeProperties.avgTrafficSpeed + " km/h"}
           />
         </View>
-        <View
-          style={{
-            alignItems: "center",
-          }}
-        >
-          <Text>Time to arrive: {routeProperties.timeToArrive}</Text>
+        <View id="trafficInformation" style={{ gap: 10 }}>
+          <View>
+            <Text
+              style={{
+                fontSize: Variables.headerFontSize,
+                color: Colors.text,
+                fontWeight: Variables.subtleBold,
+              }}
+            >
+              Aktueller Status
+            </Text>
+          </View>
+          <View
+            style={{
+              backgroundColor: Colors.dangerBackground,
+              borderRadius: 10,
+            }}
+          >
+            <View style={{ margin: Variables.viewMargins, gap: 10 }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                }}
+              >
+                <View
+                  style={{
+                    backgroundColor: routeProperties.trafficLightColour,
+                    borderRadius: 90,
+                    width: 7,
+                    height: 7,
+                  }}
+                />
+                <View>
+                  <Text
+                    style={{
+                      color: routeProperties.trafficLightColour,
+                      fontSize: Variables.subHeaderFontSize,
+                    }}
+                  >
+                    {"  "}
+                    {routeProperties.trafficInformation}
+                  </Text>
+                </View>
+              </View>
+              <View>
+                <Text style={{ color: "red", fontSize: Variables.textSize }}>
+                  {routeProperties.detailedTrafficInformation}
+                </Text>
+              </View>
+            </View>
+          </View>
         </View>
+        <View id="routeButtons"></View>
       </View>
     </HeaderScrollView>
   );

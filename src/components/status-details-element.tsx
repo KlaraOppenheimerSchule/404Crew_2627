@@ -23,12 +23,13 @@ function StatusDetailElement({
         backgroundColor: Colors.pureWhite,
         overflow: "hidden",
         flexDirection: "row",
-        alignItems: "center",
       }}
     >
       <View
         style={{
           margin: Variables.marginForStatusDetailsElement,
+          marginTop: 14,
+          marginBottom: 14,
           justifyContent: "space-between",
         }}
       >

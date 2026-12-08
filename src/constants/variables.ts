@@ -5,13 +5,14 @@ export const Variables = {
   subtitleSpacing: 14,
   viewMargins: 15,
   listItemViewSpacing: 3.5,
-  viewGapIndexClick: 15,
+  viewGapIndexClick: 20,
 
   // Font sizes
   titleSize: 40,
   headerFontSize: 20,
   subHeaderFontSize: 15.5,
   textSize: 12,
+  subtleBold: 500 as const,
 
   // Header
   headerHeight: 30,
@@ -32,8 +33,8 @@ export const Variables = {
   transparentModifier: 20,
 
   // Button Properties
-  buttonHeight: 50,
-  backButtonHitbox: 30,
+  buttonHeight: 10,
+  backButtonHitbox: 10,
 
   // Status Area
   viewMarginsForStatusArea: 17,
@@ -47,4 +48,5 @@ export const Variables = {
   // Traffic Status Details
   trafficStatusDetailsHeight: 70,
   marginForStatusDetailsElement: 10,
+  statusDetailGaps: 10,
 };
