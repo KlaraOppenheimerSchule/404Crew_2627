@@ -317,8 +317,9 @@ const YourApp = () => {
                 <View
                   style={{
                     flex: 1,
+                    margin: Variables.marginForStatusDetailsElement,
                     alignItems: "center",
-                    alignContent: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <Text
@@ -346,8 +347,6 @@ const YourApp = () => {
                   borderWidth: 1,
                   borderColor: Colors.border,
                   backgroundColor: Colors.pureWhite,
-                  overflow: "hidden",
-                  flexDirection: "row",
                 }}
               >
                 <View
@@ -355,7 +354,7 @@ const YourApp = () => {
                     flex: 1,
                     margin: Variables.marginForStatusDetailsElement,
                     alignItems: "center",
-                    alignContent: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <Text
@@ -370,6 +369,11 @@ const YourApp = () => {
               </View>
             </Pressable>
           </View>
+        </View>
+        <View style={{ marginTop: "auto" }}>
+          <Text style={{ color: Colors.subText, fontSize: Variables.textSize }}>
+            Letze Aktualisierung: {routeProperties.lastUpdate}
+          </Text>
         </View>
       </View>
     </HeaderScrollView>
