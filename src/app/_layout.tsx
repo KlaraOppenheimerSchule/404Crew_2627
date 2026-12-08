@@ -46,6 +46,12 @@ export default function RootLayout() {
         </SafeAreaView>
       </BlurView>
 
+
+      <Text>
+        Hallo
+
+      </Text>
+
       <NativeTabs
         iconColor={{ default: Colors.navBarSelected, selected: Colors.primary }}
       >
