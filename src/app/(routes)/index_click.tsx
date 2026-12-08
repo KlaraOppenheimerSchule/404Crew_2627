@@ -72,8 +72,7 @@ const YourApp = () => {
           </View>
           <View
             style={{
-              borderWidth: 0.5,
-              borderColor: "green",
+
               flex: 1,
               flexDirection: "row",
               justifyContent: "center",
