@@ -15,12 +15,17 @@ export const Colors = {
   pureWhite: "#ffffff",
 
   // Traffic status
-  statusBad: "#CA3A31",
+  statusBad: "#931C12",
   statusWarning: "#E9A23B",
   statusGood: "#4CA154",
+
   // Alerts
   alertBackground: "#931C12",
   dangerBackground: "#FAEDEC",
   dangerText: "#AA2E26",
   dangerTextDark: "#752522",
+
+  // MISC
+  germanyTrafficSignRed: "#CC0605",
+  garmanyTrafficSignRedDarker: "#C1121C",
 };
