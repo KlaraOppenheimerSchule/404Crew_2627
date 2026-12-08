@@ -5,6 +5,7 @@ export const Variables = {
   subtitleSpacing: 14,
   viewMargins: 15,
   listItemViewSpacing: 3.5,
+  viewGapIndexClick: 15,
 
   // Font sizes
   titleSize: 40,
@@ -33,4 +34,17 @@ export const Variables = {
   // Button Properties
   buttonHeight: 50,
   backButtonHitbox: 30,
+
+  // Status Area
+  viewMarginsForStatusArea: 17,
+  statusAreaHeight: 200,
+  innerViewHeight: 130,
+  statusAreaBorderRadius: 17,
+  statusAreaGap: 15,
+  statusAreaFontWeight: 500 as const,
+  marginForStatusText: 6,
+
+  // Traffic Status Details
+  trafficStatusDetailsHeight: 70,
+  marginForStatusDetailsElement: 10,
 };
