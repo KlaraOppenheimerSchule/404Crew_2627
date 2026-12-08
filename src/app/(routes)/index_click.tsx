@@ -6,7 +6,7 @@ import { Variables } from "@/constants/variables";
 import { routePropertyTypes } from "@/types/routeProperties";
 import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { Pressable, Text, View, StyleSheet } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 const YourApp = () => {
   const { title } = useLocalSearchParams<{ title: string }>();
@@ -72,47 +72,107 @@ const YourApp = () => {
           </View>
           <View
             style={{
-
               flex: 1,
               flexDirection: "row",
               justifyContent: "center",
               alignItems: "center",
             }}
           >
-          <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
+            <View
+              style={{ flex: 1, flexDirection: "row", alignItems: "center" }}
+            >
+              <View style={{ flex: 1 }} />
 
-            <View style={{ flex: 1 }} />
+              <View style={{ marginRight: 8 }}>
+                <Pressable
+                  hitSlop={Variables.backButtonHitbox}
+                  onPress={() => router.back()}
+                  style={({ pressed }) => ({
+                    alignSelf: "flex-start",
+                    opacity: pressed ? 0.5 : 1,
+                  })}
+                >
+                  <View
+                    style={{
+                      height: 35,
+                      backgroundColor: Colors.primary,
+                      justifyContent: "center",
+                      alignItems: "center",
+                      borderRadius: 9,
+                    }}
+                  >
+                    <View style={{ marginLeft: 8, marginRight: 8 }}>
+                      <Text
+                        style={{
+                          color: Colors.pureWhite,
+                          fontSize: Variables.textSize,
+                          fontWeight: Variables.subtleBold,
+                        }}
+                      >
+                        Strecke drehen
+                      </Text>
+                    </View>
+                  </View>
+                </Pressable>
+              </View>
 
-
-            <View style={{ marginRight: 8 }}>
-              <Pressable hitSlop={Variables.backButtonHitbox}
-                                   onPress={() => router.back()}
-                                   style={({ pressed }) => ({
-                                     alignSelf: "flex-start",
-                                     opacity: pressed ? 0.5 : 1,
-                                   })}>
-                <View style={{ backgroundColor:Colors.primary, padding: 10, alignItems: "center", borderRadius: 9  }}>
-                  <Text style={{ color: "white" }}>Bearbeiten</Text>
-                </View>
-              </Pressable>
+              <View style={{}}>
+                <Pressable
+                  hitSlop={Variables.backButtonHitbox}
+                  onPress={() => router.back()}
+                  style={({ pressed }) => ({
+                    alignSelf: "flex-start",
+                    opacity: pressed ? 0.5 : 1,
+                  })}
+                >
+                  <View
+                    style={{
+                      height: 35,
+                      width: 35,
+                      backgroundColor: Colors.pureWhite,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: 9,
+                      borderColor: Colors.primary,
+                      borderWidth: 1,
+                    }}
+                  >
+                    <View
+                      style={{
+                        marginLeft: 8,
+                        marginRight: 8,
+                        gap: 3,
+                        flexDirection: "row",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    >
+                      <SymbolView
+                        name={{
+                          ios: "arrow.trianglehead.2.clockwise.rotate.90",
+                          android: "refresh",
+                        }}
+                        size={18}
+                        tintColor={Colors.primary}
+                      />
+                      {/*
+                      <Text
+                        style={{
+                          fontWeight: Variables.subtleBold,
+                          color: Colors.primary,
+                          fontSize: Variables.textSize,
+                        }}
+                      >
+                        Aktualisieren
+                      </Text>
+                      */}
+                    </View>
+                  </View>
+                </Pressable>
+              </View>
             </View>
-
-
-            <View style={{ marginRight: 8 }}>
-              <Pressable hitSlop={Variables.backButtonHitbox}
-                                                            onPress={() => router.back()}
-                                                            style={({ pressed }) => ({
-                                                              alignSelf: "flex-start",
-                                                              opacity: pressed ? 0.5 : 1,
-                                                            })}>
-                <View style={{ backgroundColor:Colors.pureWhite, padding: 10, alignItems: "center", borderRadius: 9, borderColor: Colors.primary, borderWidth: 1}}>
-                  <Text style={{ color: "grey" }}>Aktualisieren</Text>
-                </View>
-              </Pressable>
-            </View>
           </View>
-          </View>
-          </View>
+        </View>
         <View
           id="trafficStatusArea"
           style={{
@@ -411,8 +471,5 @@ const YourApp = () => {
     </HeaderScrollView>
   );
 };
-
-
-
 
 export default YourApp;

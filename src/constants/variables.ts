@@ -5,13 +5,14 @@ export const Variables = {
   subtitleSpacing: 14,
   viewMargins: 15,
   listItemViewSpacing: 3.5,
-  viewGapIndexClick: 20,
+  viewGapIndexClick: 30,
 
   // Font sizes
   titleSize: 40,
   headerFontSize: 20,
   subHeaderFontSize: 15.5,
   textSize: 12,
+  subText: 10,
   subtleBold: 500 as const,
 
   // Header
