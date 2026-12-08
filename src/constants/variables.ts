@@ -34,6 +34,7 @@ export const Variables = {
 
   // Button Properties
   buttonHeight: 10,
+  primaryButtonHeight: 40,
   backButtonHitbox: 10,
 
   // Status Area

@@ -298,7 +298,79 @@ const YourApp = () => {
             </View>
           </View>
         </View>
-        <View id="routeButtons"></View>
+        <View id="routeButtons">
+          <View style={{ gap: 10 }}>
+            <Pressable
+              onPress={() => router.back()}
+              style={({ pressed }) => ({
+                opacity: pressed ? 0.5 : 1,
+              })}
+            >
+              <View
+                style={{
+                  flex: 1,
+                  height: Variables.primaryButtonHeight,
+                  borderRadius: 9,
+                  backgroundColor: Colors.primary,
+                }}
+              >
+                <View
+                  style={{
+                    flex: 1,
+                    alignItems: "center",
+                    alignContent: "center",
+                  }}
+                >
+                  <Text
+                    style={{
+                      color: Colors.pureWhite,
+                      fontSize: Variables.textSize,
+                    }}
+                  >
+                    Strecke bearbeiten
+                  </Text>
+                </View>
+              </View>
+            </Pressable>
+            <Pressable
+              onPress={() => router.back()}
+              style={({ pressed }) => ({
+                opacity: pressed ? 0.5 : 1,
+              })}
+            >
+              <View
+                style={{
+                  flex: 1,
+                  height: Variables.primaryButtonHeight,
+                  borderRadius: 9,
+                  borderWidth: 1,
+                  borderColor: Colors.border,
+                  backgroundColor: Colors.pureWhite,
+                  overflow: "hidden",
+                  flexDirection: "row",
+                }}
+              >
+                <View
+                  style={{
+                    flex: 1,
+                    margin: Variables.marginForStatusDetailsElement,
+                    alignItems: "center",
+                    alignContent: "center",
+                  }}
+                >
+                  <Text
+                    style={{
+                      color: Colors.text,
+                      fontSize: Variables.textSize,
+                    }}
+                  >
+                    Strecke bearbeiten
+                  </Text>
+                </View>
+              </View>
+            </Pressable>
+          </View>
+        </View>
       </View>
     </HeaderScrollView>
   );
