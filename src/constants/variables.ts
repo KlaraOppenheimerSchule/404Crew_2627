@@ -5,14 +5,18 @@ export const Variables = {
   subtitleSpacing: 14,
   viewMargins: 15,
   listItemViewSpacing: 3.5,
-  viewGapIndexClick: 20,
+  viewGapIndexClick: 30,
 
   // Font sizes
   titleSize: 40,
   headerFontSize: 20,
   subHeaderFontSize: 15.5,
   textSize: 12,
+  subText: 10,
+
+  // Font Modifications
   subtleBold: 500 as const,
+  Bold: 600 as const,
 
   // Header
   headerHeight: 30,
@@ -39,11 +43,10 @@ export const Variables = {
 
   // Status Area
   viewMarginsForStatusArea: 17,
-  statusAreaHeight: 200,
+  statusAreaHeight: 150,
   innerViewHeight: 130,
   statusAreaBorderRadius: 17,
   statusAreaGap: 15,
-  statusAreaFontWeight: 500 as const,
   marginForStatusText: 6,
 
   // Traffic Status Details

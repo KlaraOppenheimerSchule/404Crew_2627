@@ -4,9 +4,10 @@ import { Colors } from "@/constants/colors";
 import { Strings } from "@/constants/strings";
 import { Variables } from "@/constants/variables";
 import { routePropertyTypes } from "@/types/routeProperties";
+import { modifyColor } from "@/utils/colorUtility";
 import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { Pressable, Text, View, StyleSheet } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 const YourApp = () => {
   const { title } = useLocalSearchParams<{ title: string }>();
@@ -72,47 +73,107 @@ const YourApp = () => {
           </View>
           <View
             style={{
-
               flex: 1,
               flexDirection: "row",
               justifyContent: "center",
               alignItems: "center",
             }}
           >
-          <View style={{ flex: 1, flexDirection: "row", alignItems: "center" }}>
+            <View
+              style={{ flex: 1, flexDirection: "row", alignItems: "center" }}
+            >
+              <View style={{ flex: 1 }} />
 
-            <View style={{ flex: 1 }} />
+              <View style={{ marginRight: 8 }}>
+                <Pressable
+                  hitSlop={Variables.backButtonHitbox}
+                  onPress={() => router.back()}
+                  style={({ pressed }) => ({
+                    alignSelf: "flex-start",
+                    opacity: pressed ? 0.5 : 1,
+                  })}
+                >
+                  <View
+                    style={{
+                      height: 35,
+                      backgroundColor: Colors.primary,
+                      justifyContent: "center",
+                      alignItems: "center",
+                      borderRadius: 9,
+                    }}
+                  >
+                    <View style={{ marginLeft: 8, marginRight: 8 }}>
+                      <Text
+                        style={{
+                          color: Colors.pureWhite,
+                          fontSize: Variables.textSize,
+                          fontWeight: Variables.subtleBold,
+                        }}
+                      >
+                        Strecke drehen
+                      </Text>
+                    </View>
+                  </View>
+                </Pressable>
+              </View>
 
-
-            <View style={{ marginRight: 8 }}>
-              <Pressable hitSlop={Variables.backButtonHitbox}
-                                   onPress={() => router.back()}
-                                   style={({ pressed }) => ({
-                                     alignSelf: "flex-start",
-                                     opacity: pressed ? 0.5 : 1,
-                                   })}>
-                <View style={{ backgroundColor:Colors.primary, padding: 10, alignItems: "center", borderRadius: 9  }}>
-                  <Text style={{ color: "white" }}>Bearbeiten</Text>
-                </View>
-              </Pressable>
+              <View style={{}}>
+                <Pressable
+                  hitSlop={Variables.backButtonHitbox}
+                  onPress={() => router.back()}
+                  style={({ pressed }) => ({
+                    alignSelf: "flex-start",
+                    opacity: pressed ? 0.5 : 1,
+                  })}
+                >
+                  <View
+                    style={{
+                      height: 35,
+                      width: 35,
+                      backgroundColor: Colors.pureWhite,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: 9,
+                      borderColor: Colors.primary,
+                      borderWidth: 1,
+                    }}
+                  >
+                    <View
+                      style={{
+                        marginLeft: 8,
+                        marginRight: 8,
+                        gap: 3,
+                        flexDirection: "row",
+                        justifyContent: "center",
+                        alignItems: "center",
+                      }}
+                    >
+                      <SymbolView
+                        name={{
+                          ios: "arrow.trianglehead.2.clockwise.rotate.90",
+                          android: "refresh",
+                        }}
+                        size={18}
+                        tintColor={Colors.primary}
+                      />
+                      {/*
+                      <Text
+                        style={{
+                          fontWeight: Variables.subtleBold,
+                          color: Colors.primary,
+                          fontSize: Variables.textSize,
+                        }}
+                      >
+                        Aktualisieren
+                      </Text>
+                      */}
+                    </View>
+                  </View>
+                </Pressable>
+              </View>
             </View>
-
-
-            <View style={{ marginRight: 8 }}>
-              <Pressable hitSlop={Variables.backButtonHitbox}
-                                                            onPress={() => router.back()}
-                                                            style={({ pressed }) => ({
-                                                              alignSelf: "flex-start",
-                                                              opacity: pressed ? 0.5 : 1,
-                                                            })}>
-                <View style={{ backgroundColor:Colors.pureWhite, padding: 10, alignItems: "center", borderRadius: 9, borderColor: Colors.primary, borderWidth: 1}}>
-                  <Text style={{ color: "grey" }}>Aktualisieren</Text>
-                </View>
-              </Pressable>
-            </View>
           </View>
-          </View>
-          </View>
+        </View>
         <View
           id="trafficStatusArea"
           style={{
@@ -125,113 +186,199 @@ const YourApp = () => {
             style={{
               margin: Variables.viewMarginsForStatusArea,
               justifyContent: "space-between",
-              gap: Variables.viewGapIndexClick,
+              gap: 10,
             }}
           >
-            <Text
-              style={{
-                color: Colors.textOnDark,
-                fontSize: Variables.subHeaderFontSize,
-              }}
-            >
-              {Strings.aktuelleVerkehrslage}
-            </Text>
             <View
               style={{
-                minHeight: Variables.innerViewHeight,
                 flex: 1,
                 flexDirection: "row",
-                gap: Variables.statusAreaGap,
+                gap: 10,
                 alignItems: "center",
-                margin: 5,
               }}
             >
               <View
                 style={{
-                  width: 120,
-                  height: 120,
+                  width: 30,
+                  height: 25,
                   justifyContent: "center",
                   alignItems: "center",
+                  boxShadow: "-3px 3px 8px rgba(0, 0, 0, 0.2)",
                 }}
               >
-                <Text
-                  style={{
-                    color: "black",
-                    fontSize: 50,
-                    zIndex: 30,
-                    position: "absolute",
-                    fontWeight: "bold",
-                  }}
-                >
-                  {routeProperties.avgTrafficSpeed}
-                </Text>
-                <View
-                  style={{
-                    top: 17,
-                    left: 17,
-                    right: 17,
-                    bottom: 17,
-                    zIndex: 20,
-                    borderRadius: 90,
-                    backgroundColor: Colors.pureWhite,
-                    position: "absolute",
-                  }}
+                <SymbolView
+                  name={{ ios: "car.2.fill", android: "chevron_left" }}
+                  size={20}
+                  tintColor={Colors.pureWhite}
+                  style={{ position: "absolute" }}
                 />
                 <View
                   style={{
-                    top: 4,
-                    left: 4,
-                    right: 4,
-                    bottom: 4,
-                    zIndex: 10,
-                    borderRadius: 90,
-                    backgroundColor: Colors.garmanyTrafficSignRedDarker,
                     position: "absolute",
-                  }}
-                />
-                <View
-                  style={{
                     top: 0,
-                    left: 0,
                     right: 0,
+                    left: 0,
                     bottom: 0,
-                    borderRadius: 90,
-                    backgroundColor: Colors.pureWhite,
-                    position: "absolute",
+                    borderRadius: 3,
+
+                    backgroundColor:
+                      routeProperties.trafficLightColour ===
+                      Colors.statusWarning
+                        ? modifyColor(
+                            routeProperties.trafficLightColour,
+                            1.3,
+                            60,
+                            70,
+                          )
+                        : modifyColor(
+                            routeProperties.trafficLightColour,
+                            1,
+                            40,
+                            55,
+                          ),
+                    zIndex: -10,
                   }}
                 />
               </View>
+              <View>
+                <Text
+                  style={{
+                    fontWeight: Variables.subtleBold,
+                    color: Colors.pureWhite,
+                    fontSize: Variables.subHeaderFontSize,
+                  }}
+                >
+                  {Strings.aktuelleVerkehrslage}
+                </Text>
+              </View>
+            </View>
+            <View
+              style={{
+                margin: Variables.viewMarginsForStatusArea - 7,
+                flex: 1,
+                flexDirection: "row",
+                gap: 10,
+                justifyContent: "space-between",
+              }}
+            >
               <View
                 style={{
-                  height: 120,
+                  height: 100,
+                  width: 100,
+                }}
+              >
+                <View
+                  style={{
+                    flex: 1,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      right: 0,
+                      left: 0,
+                      bottom: 0,
+                      borderRadius: 10,
+                      backgroundColor:
+                        routeProperties.trafficLightColour ===
+                        Colors.statusWarning
+                          ? modifyColor(
+                              routeProperties.trafficLightColour,
+                              1.3,
+                              40,
+                              80,
+                            )
+                          : modifyColor(
+                              routeProperties.trafficLightColour,
+                              1,
+                              30,
+                              80,
+                            ),
+                      boxShadow: "-3px 3px 8px rgba(0, 0, 0, 0.2)",
+                    }}
+                  >
+                    <View
+                      style={{
+                        margin: 10,
+
+                        flex: 1,
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <View>
+                        <Text style={{ color: Colors.pureBlack }}>Ø Tempo</Text>
+                      </View>
+                      <View style={{ alignItems: "center" }}>
+                        <View>
+                          <Text
+                            style={{
+                              color: routeProperties.trafficLightColour,
+                              fontSize: 40,
+                              fontWeight: 800,
+                              marginTop: -5,
+                              marginBottom: -7.5,
+                            }}
+                          >
+                            {routeProperties.avgTrafficSpeed}
+                          </Text>
+                        </View>
+                        <View>
+                          <Text
+                            style={{
+                              color: routeProperties.trafficLightColour,
+                              fontSize: 20,
+                              fontWeight: Variables.subtleBold,
+                            }}
+                          >
+                            km/h
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  </View>
+                </View>
+              </View>
+              <View
+                style={{
+                  backgroundColor:
+                    routeProperties.trafficLightColour === Colors.statusWarning
+                      ? modifyColor(
+                          routeProperties.trafficLightColour,
+                          1.3,
+                          40,
+                          80,
+                        )
+                      : modifyColor(
+                          routeProperties.trafficLightColour,
+                          1,
+                          30,
+                          80,
+                        ),
+                  width: 2,
+                  top: 0,
+                  bottom: 0,
+                  marginTop: 10,
+                  marginBottom: 10,
+                }}
+              />
+              <View
+                style={{
+                  right: 0,
                   flex: 1,
+                  marginTop: 10,
+                  marginBottom: 10,
                 }}
               >
                 <View style={{ flexDirection: "row" }}>
                   <Text
                     style={{
-                      color: Colors.textOnDark,
-                      fontSize: Variables.headerFontSize,
-                      fontWeight: Variables.statusAreaFontWeight,
-                    }}
-                  >
-                    Achtung
-                  </Text>
-                  <Text
-                    style={{
-                      color: Colors.textOnDark,
-                      fontSize: Variables.headerFontSize,
-                      fontWeight: Variables.statusAreaFontWeight,
-                    }}
-                  >
-                    {" "}
-                    -{" "}
-                  </Text>
-                  <Text
-                    style={{
-                      color: Colors.textOnDark,
-                      fontSize: Variables.headerFontSize,
-                      fontWeight: Variables.statusAreaFontWeight,
+                      fontSize: Variables.titleSize,
+                      color: Colors.pureWhite,
+                      fontWeight: Variables.Bold,
                     }}
                   >
                     {routeProperties.trafficStatus}
@@ -240,16 +387,12 @@ const YourApp = () => {
                 <View>
                   <Text
                     style={{
-                      marginTop: Variables.marginForStatusText,
-                      color: Colors.textOnDark,
                       fontSize: Variables.subHeaderFontSize,
+                      color: Colors.pureWhite,
                     }}
                   >
                     {routeProperties.statusMessage}
                   </Text>
-                  <View style={{ marginTop: 50 }}>
-                    <Text>Verbesserungsbedürftig</Text>
-                  </View>
                 </View>
               </View>
             </View>
@@ -291,7 +434,12 @@ const YourApp = () => {
           </View>
           <View
             style={{
-              backgroundColor: Colors.dangerBackground,
+              backgroundColor: modifyColor(
+                routeProperties.trafficLightColour,
+                1,
+                32.5,
+                92,
+              ),
               borderRadius: 10,
             }}
           >
@@ -315,6 +463,7 @@ const YourApp = () => {
                     style={{
                       color: routeProperties.trafficLightColour,
                       fontSize: Variables.subHeaderFontSize,
+                      fontWeight: Variables.subtleBold,
                     }}
                   >
                     {"  "}
@@ -323,7 +472,12 @@ const YourApp = () => {
                 </View>
               </View>
               <View>
-                <Text style={{ color: "red", fontSize: Variables.textSize }}>
+                <Text
+                  style={{
+                    color: routeProperties.trafficLightColour,
+                    fontSize: Variables.textSize,
+                  }}
+                >
                   {routeProperties.detailedTrafficInformation}
                 </Text>
               </View>
@@ -349,8 +503,9 @@ const YourApp = () => {
                 <View
                   style={{
                     flex: 1,
+                    margin: Variables.marginForStatusDetailsElement,
                     alignItems: "center",
-                    alignContent: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <Text
@@ -378,8 +533,6 @@ const YourApp = () => {
                   borderWidth: 1,
                   borderColor: Colors.border,
                   backgroundColor: Colors.pureWhite,
-                  overflow: "hidden",
-                  flexDirection: "row",
                 }}
               >
                 <View
@@ -387,7 +540,7 @@ const YourApp = () => {
                     flex: 1,
                     margin: Variables.marginForStatusDetailsElement,
                     alignItems: "center",
-                    alignContent: "center",
+                    justifyContent: "center",
                   }}
                 >
                   <Text
@@ -396,19 +549,21 @@ const YourApp = () => {
                       fontSize: Variables.textSize,
                     }}
                   >
-                    Strecke bearbeiten
+                    Benachrichtigungen
                   </Text>
                 </View>
               </View>
             </Pressable>
           </View>
         </View>
+        <View style={{ marginTop: "auto" }}>
+          <Text style={{ color: Colors.subText, fontSize: Variables.textSize }}>
+            Letze Aktualisierung: {routeProperties.lastUpdate}
+          </Text>
+        </View>
       </View>
     </HeaderScrollView>
   );
 };
-
-
-
 
 export default YourApp;

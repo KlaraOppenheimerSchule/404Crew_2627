@@ -13,11 +13,17 @@ export const Colors = {
   primary: "#3D81E1",
   primaryLight: "#ECF4FE",
   pureWhite: "#ffffff",
+  pureBlack: "#000000",
 
-  // Traffic status
-  statusBad: "#931C12",
-  statusWarning: "#E9A23B",
-  statusGood: "#4CA154",
+  // Traffic status (perceived lightness: bad 45%, warning 59% (orange), good 57%)
+  statusBad: "#ab2814",
+  statusWarning: "#BD712E",
+  statusGood: "#488941",
+
+  // Traffic status (previous values)
+  statusBadOld: "#931C12",
+  statusWarningOld: "#E9A23B",
+  statusGoodOld: "#4CA154",
 
   // Alerts
   alertBackground: "#931C12",

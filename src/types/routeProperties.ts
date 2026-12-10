@@ -29,7 +29,8 @@ export const routePropertyTypes: routeProperties[] = [
     avgTrafficSpeed: "10",
     statusMessage: "Langsamer als Üblich",
     trafficInformation: "Stau auf der B8 Richtung Würzburg",
-    detailedTrafficInformation: "Unfall zwischen Kitzingen und Biebelried, rechter Fahrstreifen gesperrt.",
+    detailedTrafficInformation:
+      "Unfall zwischen Kitzingen und Biebelried, rechter Fahrstreifen gesperrt.",
     lastUpdate: "vor 2 min",
     isRouteTurned: false,
   },
@@ -44,7 +45,8 @@ export const routePropertyTypes: routeProperties[] = [
     avgTrafficSpeed: "40",
     statusMessage: "Etwas langsamer als üblich",
     trafficInformation: "Stockender Verkehr am Ortseingang",
-    detailedTrafficInformation: "Erhöhtes Verkehrsaufkommen durch Berufsverkehr.",
+    detailedTrafficInformation:
+      "Erhöhtes Verkehrsaufkommen durch Berufsverkehr.",
     lastUpdate: "vor 5 min",
     isRouteTurned: false,
   },
@@ -59,8 +61,13 @@ export const routePropertyTypes: routeProperties[] = [
     avgTrafficSpeed: "50",
     statusMessage: "Üblicher Verkehr",
     trafficInformation: "Keine Störungen",
-    detailedTrafficInformation: "Auf der gesamten Strecke fließt der Verkehr normal.",
+    detailedTrafficInformation:
+      "Auf der gesamten Strecke fließt der Verkehr normal.",
     lastUpdate: "vor 1 min",
     isRouteTurned: false,
   },
 ];
+
+// symbol car.2 for traffic
+// symbol xmark.octagon for hold
+// symbol hand.thumbsup.fill for free
