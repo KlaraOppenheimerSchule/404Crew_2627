@@ -1,6 +1,7 @@
 import HeaderScrollView from "@/components/header-scroll-view";
 import StatusDetailElement from "@/components/status-details-element";
 import { Colors } from "@/constants/colors";
+import { StatusIcons } from "@/constants/statusSymbol";
 import { Strings } from "@/constants/strings";
 import { Variables } from "@/constants/variables";
 import { routePropertyTypes } from "@/types/routeProperties";
@@ -199,45 +200,17 @@ const YourApp = () => {
             >
               <View
                 style={{
-                  width: 30,
+                  width: 25,
                   height: 25,
                   justifyContent: "center",
                   alignItems: "center",
-                  boxShadow: "-3px 3px 8px rgba(0, 0, 0, 0.2)",
                 }}
               >
                 <SymbolView
-                  name={{ ios: "car.2.fill", android: "chevron_left" }}
-                  size={20}
+                  name={StatusIcons[routeProperties.status]}
+                  size={25}
                   tintColor={Colors.pureWhite}
                   style={{ position: "absolute" }}
-                />
-                <View
-                  style={{
-                    position: "absolute",
-                    top: 0,
-                    right: 0,
-                    left: 0,
-                    bottom: 0,
-                    borderRadius: 3,
-
-                    backgroundColor:
-                      routeProperties.trafficLightColour ===
-                      Colors.statusWarning
-                        ? modifyColor(
-                            routeProperties.trafficLightColour,
-                            1.3,
-                            60,
-                            70,
-                          )
-                        : modifyColor(
-                            routeProperties.trafficLightColour,
-                            1,
-                            40,
-                            55,
-                          ),
-                    zIndex: -10,
-                  }}
                 />
               </View>
               <View>

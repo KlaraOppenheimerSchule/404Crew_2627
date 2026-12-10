@@ -14,6 +14,7 @@ export type routeProperties = {
   detailedTrafficInformation: string;
   lastUpdate?: string;
   isRouteTurned: boolean;
+  status: "bad" | "warning" | "good";
 };
 
 //Just for Testing because no backend exist
@@ -33,6 +34,7 @@ export const routePropertyTypes: routeProperties[] = [
       "Unfall zwischen Kitzingen und Biebelried, rechter Fahrstreifen gesperrt.",
     lastUpdate: "vor 2 min",
     isRouteTurned: false,
+    status: "bad",
   },
   {
     title: "Schule",
@@ -49,6 +51,7 @@ export const routePropertyTypes: routeProperties[] = [
       "Erhöhtes Verkehrsaufkommen durch Berufsverkehr.",
     lastUpdate: "vor 5 min",
     isRouteTurned: false,
+    status: "warning",
   },
   {
     title: "Training",
@@ -65,6 +68,7 @@ export const routePropertyTypes: routeProperties[] = [
       "Auf der gesamten Strecke fließt der Verkehr normal.",
     lastUpdate: "vor 1 min",
     isRouteTurned: false,
+    status: "good",
   },
 ];
 
