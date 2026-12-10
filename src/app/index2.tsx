@@ -7,6 +7,7 @@ import { Switch, Text, View } from "react-native";
 const YourApp = () => {
   const [an, setAn] = useState(false);
   const [nurGrosseVerspaetung, setNurGrosseVerspaetung] = useState(false);
+  const [Darkmode, setDarkmode] = useState(false);
 
   return (
     <HeaderScrollView>
@@ -26,7 +27,7 @@ const YourApp = () => {
             style={{
               flexDirection: "row",
               justifyContent: "space-between",
-              margin: 5,
+              margin: 7,
               alignItems: "center",
             }}
           >
@@ -48,7 +49,7 @@ const YourApp = () => {
             style={{
               flexDirection: "row",
               justifyContent: "space-between",
-              margin: 5,
+              margin: 7,
               alignItems: "center",
             }}
           >
@@ -57,6 +58,30 @@ const YourApp = () => {
               value={nurGrosseVerspaetung}
               onValueChange={setNurGrosseVerspaetung}
             ></Switch>
+          </View>
+        </View>
+
+        <Text style={styles.Überschrift}>Darkmode:</Text>
+
+        <View
+          style={{
+            borderRadius: 9,
+            borderWidth: 1,
+            borderColor: Colors.border,
+            backgroundColor: Colors.pureWhite,
+            justifyContent: "center",
+          }}
+        >
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              margin: 7,
+              alignItems: "center",
+            }}
+          >
+            <Text style={styles.subtext}>Darkmode</Text>
+            <Switch value={Darkmode} onValueChange={setDarkmode}></Switch>
           </View>
         </View>
 
