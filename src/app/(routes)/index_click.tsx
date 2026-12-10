@@ -4,6 +4,7 @@ import { Colors } from "@/constants/colors";
 import { Strings } from "@/constants/strings";
 import { Variables } from "@/constants/variables";
 import { routePropertyTypes } from "@/types/routeProperties";
+import { modifyColor } from "@/utils/colorUtility";
 import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
@@ -185,131 +186,157 @@ const YourApp = () => {
             style={{
               margin: Variables.viewMarginsForStatusArea,
               justifyContent: "space-between",
-              gap: Variables.viewGapIndexClick,
+              gap: 10,
             }}
           >
-            <Text
-              style={{
-                color: Colors.textOnDark,
-                fontSize: Variables.subHeaderFontSize,
-              }}
-            >
-              {Strings.aktuelleVerkehrslage}
-            </Text>
             <View
               style={{
-                minHeight: Variables.innerViewHeight,
                 flex: 1,
                 flexDirection: "row",
-                gap: Variables.statusAreaGap,
+                gap: 10,
                 alignItems: "center",
-                margin: 5,
               }}
             >
               <View
                 style={{
-                  width: 120,
-                  height: 120,
+                  width: 30,
+                  height: 25,
                   justifyContent: "center",
                   alignItems: "center",
+                  boxShadow: "-3px 3px 8px rgba(0, 0, 0, 0.2)",
                 }}
               >
-                <Text
-                  style={{
-                    color: "black",
-                    fontSize: 50,
-                    zIndex: 30,
-                    position: "absolute",
-                    fontWeight: "bold",
-                  }}
-                >
-                  {routeProperties.avgTrafficSpeed}
-                </Text>
-                <View
-                  style={{
-                    top: 17,
-                    left: 17,
-                    right: 17,
-                    bottom: 17,
-                    zIndex: 20,
-                    borderRadius: 90,
-                    backgroundColor: Colors.pureWhite,
-                    position: "absolute",
-                  }}
+                <SymbolView
+                  name={{ ios: "car.2.fill", android: "chevron_left" }}
+                  size={20}
+                  tintColor={Colors.pureWhite}
+                  style={{ position: "absolute" }}
                 />
                 <View
                   style={{
-                    top: 4,
-                    left: 4,
-                    right: 4,
-                    bottom: 4,
-                    zIndex: 10,
-                    borderRadius: 90,
-                    backgroundColor: Colors.garmanyTrafficSignRedDarker,
                     position: "absolute",
-                  }}
-                />
-                <View
-                  style={{
                     top: 0,
-                    left: 0,
                     right: 0,
+                    left: 0,
                     bottom: 0,
-                    borderRadius: 90,
-                    backgroundColor: Colors.pureWhite,
-                    position: "absolute",
+                    borderRadius: 3,
+                    backgroundColor: modifyColor(
+                      routeProperties.trafficLightColour,
+                      1,
+                      0.8,
+                      1.5,
+                    ),
+                    zIndex: -10,
                   }}
                 />
               </View>
+              <View>
+                <Text
+                  style={{
+                    fontWeight: Variables.subtleBold,
+                    color: Colors.pureWhite,
+                    fontSize: Variables.subHeaderFontSize,
+                  }}
+                >
+                  {Strings.aktuelleVerkehrslage}
+                </Text>
+              </View>
+            </View>
+            <View
+              style={{
+                margin: Variables.viewMarginsForStatusArea - 7,
+                flex: 1,
+                flexDirection: "row",
+                gap: 5,
+                justifyContent: "space-between",
+              }}
+            >
               <View
                 style={{
-                  height: 120,
+                  height: 100,
+                  width: 100,
+                }}
+              >
+                <View
+                  style={{
+                    flex: 1,
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <View
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      right: 0,
+                      left: 0,
+                      bottom: 0,
+                      borderRadius: 10,
+                      backgroundColor: modifyColor(
+                        routeProperties.trafficLightColour,
+                        1,
+                        0.8,
+                        1.5,
+                      ),
+                      boxShadow: "-3px 3px 8px rgba(0, 0, 0, 0.2)",
+                    }}
+                  />
+                </View>
+              </View>
+              <View
+                style={{
+                  backgroundColor: modifyColor(
+                    routeProperties.trafficLightColour,
+                    1,
+                    0.8,
+                    1.5,
+                  ),
+                  width: 2,
+                  top: 0,
+                  bottom: 0,
+                  marginTop: 5,
+                  marginBottom: 5,
+                }}
+              ></View>
+              <View
+                style={{
+                  borderColor: "black",
+                  borderWidth: 1,
+                  right: 0,
                   flex: 1,
                 }}
               >
                 <View style={{ flexDirection: "row" }}>
+                  {routeProperties.trafficLightColour === Colors.statusBad && (
+                    <>
+                      <Text
+                        style={{
+                          fontSize: Variables.headerFontSize,
+                          color: Colors.pureWhite,
+                        }}
+                      >
+                        Achtung
+                      </Text>
+                      <Text
+                        style={{
+                          fontSize: Variables.headerFontSize,
+                          color: Colors.pureWhite,
+                        }}
+                      >
+                        {" "}
+                        -{" "}
+                      </Text>
+                    </>
+                  )}
+
                   <Text
                     style={{
-                      color: Colors.textOnDark,
                       fontSize: Variables.headerFontSize,
-                      fontWeight: Variables.statusAreaFontWeight,
-                    }}
-                  >
-                    Achtung
-                  </Text>
-                  <Text
-                    style={{
-                      color: Colors.textOnDark,
-                      fontSize: Variables.headerFontSize,
-                      fontWeight: Variables.statusAreaFontWeight,
-                    }}
-                  >
-                    {" "}
-                    -{" "}
-                  </Text>
-                  <Text
-                    style={{
-                      color: Colors.textOnDark,
-                      fontSize: Variables.headerFontSize,
-                      fontWeight: Variables.statusAreaFontWeight,
+                      color: Colors.pureWhite,
                     }}
                   >
                     {routeProperties.trafficStatus}
                   </Text>
-                </View>
-                <View>
-                  <Text
-                    style={{
-                      marginTop: Variables.marginForStatusText,
-                      color: Colors.textOnDark,
-                      fontSize: Variables.subHeaderFontSize,
-                    }}
-                  >
-                    {routeProperties.statusMessage}
-                  </Text>
-                  <View style={{ marginTop: 50 }}>
-                    <Text>Verbesserungsbedürftig</Text>
-                  </View>
                 </View>
               </View>
             </View>
@@ -375,7 +402,7 @@ const YourApp = () => {
                     style={{
                       color: routeProperties.trafficLightColour,
                       fontSize: Variables.subHeaderFontSize,
-                      fontWeight: Variables.subtleBold
+                      fontWeight: Variables.subtleBold,
                     }}
                   >
                     {"  "}
@@ -384,7 +411,12 @@ const YourApp = () => {
                 </View>
               </View>
               <View>
-                <Text style={{ color:routeProperties.trafficLightColour, fontSize: Variables.textSize }}>
+                <Text
+                  style={{
+                    color: routeProperties.trafficLightColour,
+                    fontSize: Variables.textSize,
+                  }}
+                >
                   {routeProperties.detailedTrafficInformation}
                 </Text>
               </View>

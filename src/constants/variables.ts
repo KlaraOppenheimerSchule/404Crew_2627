@@ -40,7 +40,7 @@ export const Variables = {
 
   // Status Area
   viewMarginsForStatusArea: 17,
-  statusAreaHeight: 200,
+  statusAreaHeight: 150,
   innerViewHeight: 130,
   statusAreaBorderRadius: 17,
   statusAreaGap: 15,
