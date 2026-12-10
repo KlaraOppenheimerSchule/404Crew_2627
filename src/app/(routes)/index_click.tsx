@@ -375,6 +375,7 @@ const YourApp = () => {
                     style={{
                       color: routeProperties.trafficLightColour,
                       fontSize: Variables.subHeaderFontSize,
+                      fontWeight: Variables.subtleBold
                     }}
                   >
                     {"  "}
@@ -383,7 +384,7 @@ const YourApp = () => {
                 </View>
               </View>
               <View>
-                <Text style={{ color: "red", fontSize: Variables.textSize }}>
+                <Text style={{ color:routeProperties.trafficLightColour, fontSize: Variables.textSize }}>
                   {routeProperties.detailedTrafficInformation}
                 </Text>
               </View>
@@ -455,7 +456,7 @@ const YourApp = () => {
                       fontSize: Variables.textSize,
                     }}
                   >
-                    Strecke bearbeiten
+                    Benachrichtigungen
                   </Text>
                 </View>
               </View>

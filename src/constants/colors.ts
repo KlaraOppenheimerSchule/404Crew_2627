@@ -28,4 +28,5 @@ export const Colors = {
   // MISC
   germanyTrafficSignRed: "#CC0605",
   garmanyTrafficSignRedDarker: "#C1121C",
+
 };
