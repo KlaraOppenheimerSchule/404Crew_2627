@@ -6,11 +6,19 @@ export function modifyColor(
 ): string {
   const toBeModifiedColorHsl = hexToHsl(toBeModifiedColor);
   const hString = toBeModifiedColorHsl.h * h;
-  const sString = toBeModifiedColorHsl.s * s;
-  const lString = toBeModifiedColorHsl.l * l;
+  const sString = s ?? toBeModifiedColorHsl.s;
+  const lString = l ?? toBeModifiedColorHsl.l;
   return `hsl(${hString}, ${sString}%, ${lString}%)`;
 }
 
+//
+//
+//
+//
+//
+//
+//
+//
 // VON CLAUDE GESCHRIEBEN
 // ES IST EINE HELFER KLASSE UM HEX FARBEN IN HSL ZU ÄNDERN
 

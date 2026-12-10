@@ -13,7 +13,10 @@ export const Variables = {
   subHeaderFontSize: 15.5,
   textSize: 12,
   subText: 10,
+
+  // Font Modifications
   subtleBold: 500 as const,
+  Bold: 600 as const,
 
   // Header
   headerHeight: 30,
@@ -44,7 +47,6 @@ export const Variables = {
   innerViewHeight: 130,
   statusAreaBorderRadius: 17,
   statusAreaGap: 15,
-  statusAreaFontWeight: 500 as const,
   marginForStatusText: 6,
 
   // Traffic Status Details

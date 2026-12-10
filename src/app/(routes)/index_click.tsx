@@ -220,12 +220,22 @@ const YourApp = () => {
                     left: 0,
                     bottom: 0,
                     borderRadius: 3,
-                    backgroundColor: modifyColor(
-                      routeProperties.trafficLightColour,
-                      1,
-                      0.8,
-                      1.5,
-                    ),
+
+                    backgroundColor:
+                      routeProperties.trafficLightColour ===
+                      Colors.statusWarning
+                        ? modifyColor(
+                            routeProperties.trafficLightColour,
+                            1.3,
+                            60,
+                            70,
+                          )
+                        : modifyColor(
+                            routeProperties.trafficLightColour,
+                            1,
+                            40,
+                            55,
+                          ),
                     zIndex: -10,
                   }}
                 />
@@ -247,7 +257,7 @@ const YourApp = () => {
                 margin: Variables.viewMarginsForStatusArea - 7,
                 flex: 1,
                 flexDirection: "row",
-                gap: 5,
+                gap: 10,
                 justifyContent: "space-between",
               }}
             >
@@ -272,70 +282,116 @@ const YourApp = () => {
                       left: 0,
                       bottom: 0,
                       borderRadius: 10,
-                      backgroundColor: modifyColor(
-                        routeProperties.trafficLightColour,
-                        1,
-                        0.8,
-                        1.5,
-                      ),
+                      backgroundColor:
+                        routeProperties.trafficLightColour ===
+                        Colors.statusWarning
+                          ? modifyColor(
+                              routeProperties.trafficLightColour,
+                              1.3,
+                              40,
+                              80,
+                            )
+                          : modifyColor(
+                              routeProperties.trafficLightColour,
+                              1,
+                              30,
+                              80,
+                            ),
                       boxShadow: "-3px 3px 8px rgba(0, 0, 0, 0.2)",
                     }}
-                  />
+                  >
+                    <View
+                      style={{
+                        margin: 10,
+
+                        flex: 1,
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <View>
+                        <Text style={{ color: Colors.pureBlack }}>Ø Tempo</Text>
+                      </View>
+                      <View style={{ alignItems: "center" }}>
+                        <View>
+                          <Text
+                            style={{
+                              color: routeProperties.trafficLightColour,
+                              fontSize: 40,
+                              fontWeight: 800,
+                              marginTop: -5,
+                              marginBottom: -7.5,
+                            }}
+                          >
+                            {routeProperties.avgTrafficSpeed}
+                          </Text>
+                        </View>
+                        <View>
+                          <Text
+                            style={{
+                              color: routeProperties.trafficLightColour,
+                              fontSize: 20,
+                              fontWeight: Variables.subtleBold,
+                            }}
+                          >
+                            km/h
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                  </View>
                 </View>
               </View>
               <View
                 style={{
-                  backgroundColor: modifyColor(
-                    routeProperties.trafficLightColour,
-                    1,
-                    0.8,
-                    1.5,
-                  ),
+                  backgroundColor:
+                    routeProperties.trafficLightColour === Colors.statusWarning
+                      ? modifyColor(
+                          routeProperties.trafficLightColour,
+                          1.3,
+                          40,
+                          80,
+                        )
+                      : modifyColor(
+                          routeProperties.trafficLightColour,
+                          1,
+                          30,
+                          80,
+                        ),
                   width: 2,
                   top: 0,
                   bottom: 0,
-                  marginTop: 5,
-                  marginBottom: 5,
+                  marginTop: 10,
+                  marginBottom: 10,
                 }}
-              ></View>
+              />
               <View
                 style={{
-                  borderColor: "black",
-                  borderWidth: 1,
                   right: 0,
                   flex: 1,
+                  marginTop: 10,
+                  marginBottom: 10,
                 }}
               >
                 <View style={{ flexDirection: "row" }}>
-                  {routeProperties.trafficLightColour === Colors.statusBad && (
-                    <>
-                      <Text
-                        style={{
-                          fontSize: Variables.headerFontSize,
-                          color: Colors.pureWhite,
-                        }}
-                      >
-                        Achtung
-                      </Text>
-                      <Text
-                        style={{
-                          fontSize: Variables.headerFontSize,
-                          color: Colors.pureWhite,
-                        }}
-                      >
-                        {" "}
-                        -{" "}
-                      </Text>
-                    </>
-                  )}
-
                   <Text
                     style={{
-                      fontSize: Variables.headerFontSize,
+                      fontSize: Variables.titleSize,
                       color: Colors.pureWhite,
+                      fontWeight: Variables.Bold,
                     }}
                   >
                     {routeProperties.trafficStatus}
+                  </Text>
+                </View>
+                <View>
+                  <Text
+                    style={{
+                      fontSize: Variables.subHeaderFontSize,
+                      color: Colors.pureWhite,
+                    }}
+                  >
+                    {routeProperties.statusMessage}
                   </Text>
                 </View>
               </View>
@@ -378,7 +434,12 @@ const YourApp = () => {
           </View>
           <View
             style={{
-              backgroundColor: Colors.dangerBackground,
+              backgroundColor: modifyColor(
+                routeProperties.trafficLightColour,
+                1,
+                32.5,
+                92,
+              ),
               borderRadius: 10,
             }}
           >

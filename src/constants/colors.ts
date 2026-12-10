@@ -13,10 +13,11 @@ export const Colors = {
   primary: "#3D81E1",
   primaryLight: "#ECF4FE",
   pureWhite: "#ffffff",
+  pureBlack: "#000000",
 
   // Traffic status (perceived lightness: bad 45%, warning 59% (orange), good 57%)
-  statusBad: "#9A2210",
-  statusWarning: "#B36823",
+  statusBad: "#ab2814",
+  statusWarning: "#BD712E",
   statusGood: "#488941",
 
   // Traffic status (previous values)
@@ -33,5 +34,4 @@ export const Colors = {
   // MISC
   germanyTrafficSignRed: "#CC0605",
   garmanyTrafficSignRedDarker: "#C1121C",
-
 };
